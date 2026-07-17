@@ -1,0 +1,42 @@
+{# =============================================================================
+   Jinja2 Template — FRRouting (FRR) OSPF Configuration
+   ============================================================================= #}
+!
+! ============================================================
+! Device  : {{ router.name }}
+! Router-ID: {{ router.router_id }}
+! Generated: {{ generated_at }}
+! ============================================================
+!
+conf t
+!
+! --- Hostname ---
+hostname {{ router.name }}
+!
+! --- Loopback Interface ---
+interface {{ router.loopback.interface }}
+ ip address {{ router.loopback.ip }}/{{ router.loopback.prefix }}
+ description "Loopback — Router-ID anchor"
+exit
+!
+! --- Physical Interfaces ---
+{% for iface in router.interfaces %}
+interface {{ iface.name }}
+ ip address {{ iface.ip }}/{{ iface.prefix }}
+ description "{{ iface.description }}"
+ no shutdown
+exit
+!
+{% endfor %}
+! --- OSPF Process ---
+router ospf
+ ospf router-id {{ router.router_id }}
+!
+! Networks to advertise:
+{% for net in router.ospf_networks %}
+ network {{ net.network }} area {{ net.area }}
+{% endfor %}
+exit
+!
+end
+write memory

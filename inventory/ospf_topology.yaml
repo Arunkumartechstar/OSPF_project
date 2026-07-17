@@ -1,0 +1,89 @@
+# =============================================================================
+# OSPF Lab Topology — Inventory File
+# =============================================================================
+global:
+  ospf_area: "0"
+  process_id: 1
+
+routers:
+
+  - name: FFR-1
+    container_id: 8b3af83282d3
+    router_id: 1.1.1.1
+
+    loopback:
+      interface: lo
+      ip: 1.1.1.1
+      prefix: 32
+
+    interfaces:
+      - name: eth0
+        ip: 10.1.12.1
+        prefix: 30
+        description: "Link to FFR-2"
+      - name: eth1
+        ip: 10.1.13.1
+        prefix: 30
+        description: "Link to FFR-3"
+
+    ospf_networks:
+      - network: 10.1.12.0/30
+        area: "0"
+      - network: 10.1.13.0/30
+        area: "0"
+      - network: 1.1.1.1/32
+        area: "0"
+
+  - name: FFR-2
+    container_id: 955340a2ac3c
+    router_id: 2.2.2.2
+
+    loopback:
+      interface: lo
+      ip: 2.2.2.2
+      prefix: 32
+
+    interfaces:
+      - name: eth0
+        ip: 10.1.12.2
+        prefix: 30
+        description: "Link to FFR-1"
+      - name: eth1
+        ip: 10.1.23.1
+        prefix: 30
+        description: "Link to FFR-3"
+
+    ospf_networks:
+      - network: 10.1.12.0/30
+        area: "0"
+      - network: 10.1.23.0/30
+        area: "0"
+      - network: 2.2.2.2/32
+        area: "0"
+
+  - name: FFR-3
+    container_id: 0ba4d089509f
+    router_id: 3.3.3.3
+
+    loopback:
+      interface: lo
+      ip: 3.3.3.3
+      prefix: 32
+
+    interfaces:
+      - name: eth0
+        ip: 10.1.23.2
+        prefix: 30
+        description: "Link to FFR-2"
+      - name: eth1
+        ip: 10.1.13.2
+        prefix: 30
+        description: "Link to FFR-1"
+
+    ospf_networks:
+      - network: 10.1.23.0/30
+        area: "0"
+      - network: 10.1.13.0/30
+        area: "0"
+      - network: 3.3.3.3/32
+        area: "0"
