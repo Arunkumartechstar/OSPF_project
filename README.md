@@ -226,4 +226,4 @@ docker exec <container_id> vtysh -c "show ip ospf neighbor"
 
 ## Author
 
-Arunkumar — Network Engineer, NEC Technologies India / TechStar Consulting Inc
+Arunkumar - TechStar Consulting Inc
